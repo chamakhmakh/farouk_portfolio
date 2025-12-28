@@ -1,3 +1,4 @@
+import About from "./sections/About";
 import Hero from "./sections/Hero";
 import NavBar from "./sections/NavBar";
 
@@ -11,6 +12,7 @@ const page = () => {
 
       <NavBar />
       <Hero />
+      <About />
     </main>
   );
 };

@@ -52,7 +52,7 @@ const Hero = () => {
       <div className="max-w-5xl z-10">
         <div
           ref={subRef}
-          className="text-indigo-400 font-mono text-xs md:text-sm tracking-widest mb-6"
+          className="text-indigo-400 font-mono text-xs md:text-sm tracking-widest mb-6 uppercase"
         >
           Engineering & Interface Design
         </div>
