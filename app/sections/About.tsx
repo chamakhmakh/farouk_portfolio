@@ -17,7 +17,7 @@ const About = () => {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: sectionRef.current,
-        start: "top 50%",
+        start: "top 70%",
       },
     });
 

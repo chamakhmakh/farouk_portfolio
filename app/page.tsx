@@ -1,6 +1,7 @@
 import About from "./sections/About";
 import Hero from "./sections/Hero";
 import NavBar from "./sections/NavBar";
+import Skills from "./sections/Skills";
 
 const page = () => {
   return (
@@ -13,6 +14,7 @@ const page = () => {
       <NavBar />
       <Hero />
       <About />
+      <Skills />
     </main>
   );
 };

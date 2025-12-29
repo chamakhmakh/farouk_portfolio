@@ -91,15 +91,13 @@ const Hero = () => {
 
         <div
           ref={scrollRef}
-          className="absolute bottom-12 left-6 md:left-24 flex items-center gap-4 text-xs font-mono text-neutral-500 uppercase tracking-widest"
+          className="absolute bottom-10 left-6 md:left-24 flex items-center gap-4 text-xs font-mono text-neutral-500 uppercase tracking-widest"
         >
-          <span className="animate-bounce">
-            <Icon
-              icon="material-symbols-light:keyboard-double-arrow-down"
-              width="16"
-              height="16"
-            />
-          </span>
+          <Icon
+            icon="material-symbols-light:keyboard-double-arrow-down"
+            width="16"
+            height="16"
+          />
           <span>Scroll to explore</span>
         </div>
       </div>
