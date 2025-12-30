@@ -35,7 +35,6 @@ const Skills = () => {
       gsap.from(card, {
         y: 60,
         opacity: 0,
-        filter: "blur(6px)",
         duration: 1,
         ease: "power3.out",
         delay: i * 0.08,
