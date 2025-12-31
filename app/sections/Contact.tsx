@@ -3,12 +3,77 @@
 import { Icon } from "@iconify/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Contact = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const toastRef = useRef<HTMLDivElement | null>(null);
+
+  const [showToast, setShowToast] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const triggerToast = () => {
+    setShowToast(true);
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setForm({ ...form, [e.target.name]: e.target.value }); // Update the form state
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      if (!res.ok) throw new Error("Failed");
+
+      setForm({ name: "", email: "", message: "" });
+      triggerToast();
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!showToast || !toastRef.current) return;
+
+    const tl = gsap.timeline();
+
+    tl.fromTo(
+      toastRef.current,
+      { autoAlpha: 0, y: 30, scale: 0.95 },
+      { autoAlpha: 1, y: 0, scale: 1, ease: "power3.out" }
+    ).to(toastRef.current, {
+      autoAlpha: 0,
+      y: 20,
+      scale: 0.95,
+      duration: 0.4,
+      ease: "power3.in",
+      delay: 3,
+      onComplete: () => setShowToast(false),
+    });
+
+    return () => {
+      tl.kill();
+    };
+  }, [showToast]);
 
   useEffect(() => {
     if (!sectionRef.current) return;
@@ -86,7 +151,7 @@ const Contact = () => {
 
           {/* Right */}
           <div className="contact-fade">
-            <form className="space-y-6">
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-xs font-mono text-neutral-500 uppercase tracking-wider mb-2">
@@ -94,6 +159,10 @@ const Contact = () => {
                   </label>
                   <input
                     type="text"
+                    name="name"
+                    value={form.name}
+                    required
+                    onChange={handleChange}
                     placeholder="Your Name"
                     className="w-full bg-neutral-900/30 border border-white/10 hover:border-white/20 focus:border-indigo-500/50 focus:bg-neutral-900/50 focus:ring-1 focus:ring-indigo-500/50 rounded-sm px-4 py-3 text-sm text-white placeholder-neutral-700 transition-all outline-none"
                   />
@@ -105,6 +174,10 @@ const Contact = () => {
                   </label>
                   <input
                     type="email"
+                    name="email"
+                    value={form.email}
+                    required
+                    onChange={handleChange}
                     placeholder="Your Email"
                     className="w-full bg-neutral-900/30 border border-white/10 hover:border-white/20 focus:border-indigo-500/50 focus:bg-neutral-900/50 focus:ring-1 focus:ring-indigo-500/50 rounded-sm px-4 py-3 text-sm text-white placeholder-neutral-700 transition-all outline-none"
                   />
@@ -118,13 +191,26 @@ const Contact = () => {
                 <textarea
                   rows={4}
                   placeholder="Tell me about your project needs..."
+                  required
+                  onChange={handleChange}
+                  name="message"
+                  value={form.message}
                   className="w-full bg-neutral-900/30 border border-white/10 hover:border-white/20 focus:border-indigo-500/50 focus:bg-neutral-900/50 focus:ring-1 focus:ring-indigo-500/50 rounded-sm px-4 py-3 text-sm text-white placeholder-neutral-700 transition-all outline-none resize-none"
                 />
               </div>
 
               <div className="pt-2">
-                <button className="group flex items-center gap-2 bg-white text-neutral-950 px-8 py-3 rounded-sm font-medium text-sm hover:bg-neutral-200 transition-colors duration-300">
-                  Send Message
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className={`group flex items-center gap-2 bg-white text-neutral-950 px-8 py-3 rounded-sm font-medium text-sm hover:bg-neutral-200 transition-colors duration-300
+                    ${
+                      loading
+                        ? "ng-neutral-400 cursor-not-allowed"
+                        : "bg-white hover:bg-neutral-200 text-neutral-950"
+                    }`}
+                >
+                  {loading ? "Sending..." : "Send Message"}
                   <Icon
                     icon="lucide:send"
                     width={16}
@@ -133,6 +219,19 @@ const Contact = () => {
                 </button>
               </div>
             </form>
+
+            {showToast && (
+              <div
+                ref={toastRef}
+                className="fixed -bottom-24 -right-1 md:-bottom-20 md:-right-28 z-50 pointer-events-none"
+              >
+                <div className="backdrop-blur-xl bg-black/70 border border-white/10 rounded-2xl px-6 py-4 shadow-2xl">
+                  <p className="text-sm text-white/90">
+                    Message sent successfully. I&apos;ll get back to you soon.
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
