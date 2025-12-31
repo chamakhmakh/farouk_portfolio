@@ -11,7 +11,7 @@ const skills = [
   { icon: "lucide:box", title: "React / Next.js", label: "CORE ARCHITECTURE" },
   { icon: "lucide:layers", title: "TypeScript", label: "TYPE SAFETY" },
   { icon: "lucide:wind", title: "Tailwind CSS", label: "DESIGN SYSTEM" },
-  { icon: "lucide:move", title: "Framer Motion", label: "INTERACTION" },
+  { icon: "lucide:view", title: "GSAP", label: "INTERACTION" },
   { icon: "lucide:database", title: "PostgreSQL", label: "DATA" },
   { icon: "lucide:git-branch", title: "Git & CI/CD", label: "DEVOPS" },
   { icon: "lucide:figma", title: "Figma", label: "PROTOTYPING" },
