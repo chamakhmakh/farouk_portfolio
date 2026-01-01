@@ -3,6 +3,7 @@
 import { Icon } from "@iconify/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -135,15 +136,24 @@ const Contact = () => {
                   Socials
                 </h4>
                 <div className="flex gap-8">
-                  <a className="text-neutral-400 hover:text-indigo-400 transition-colors">
+                  <Link
+                    href="https://github.com/chamakhmakh"
+                    className="text-neutral-400 hover:text-indigo-400 transition-colors"
+                  >
                     <Icon icon="lucide:github" width={24} />
-                  </a>
-                  <a className="text-neutral-400 hover:text-indigo-400 transition-colors">
+                  </Link>
+                  <Link
+                    href="https://www.linkedin.com/in/farouk-ben-said-480910306/"
+                    className="text-neutral-400 hover:text-indigo-400 transition-colors"
+                  >
                     <Icon icon="lucide:linkedin" width={24} />
-                  </a>
-                  <a className="text-neutral-400 hover:text-indigo-400 transition-colors">
+                  </Link>
+                  <Link
+                    href="https://www.instagram.com/farouk_studio"
+                    className="text-neutral-400 hover:text-indigo-400 transition-colors"
+                  >
                     <Icon icon="lucide:instagram" width={24} />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
